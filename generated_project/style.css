@@ -1,0 +1,125 @@
+:root {
+  /* Color palette */
+  --color-bg: #f5f5f5;
+  --color-display-bg: #222222;
+  --color-display-text: #ffffff;
+  --color-primary: #4a90e2;   /* used for equals */
+  --color-operator: #ff9500;  /* operators */
+  --color-func: #d9534f;      /* clear, backspace */
+  --color-digit-bg: #ffffff;
+  --color-digit-text: #000000;
+
+  /* Typography */
+  --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-display: 2rem;
+  --font-size-button: 1.5rem;
+  --font-size-button-large: 1.8rem;
+
+  /* Spacing */
+  --spacing: 0.5rem;
+}
+
+/* Layout for the calculator */
+#calculator {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: var(--spacing);
+  background: var(--color-bg);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Display area */
+.display {
+  height: 80px;
+  background: var(--color-display-bg);
+  color: var(--color-display-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-display);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--spacing);
+  border-radius: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  word-break: keep-all;
+  margin-bottom: var(--spacing);
+}
+
+/* Buttons container – CSS Grid 4 columns */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(60px, auto);
+  gap: var(--spacing);
+}
+
+/* Base button styling */
+.buttons button {
+  font-family: var(--font-family);
+  font-size: var(--font-size-button);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: #e0e0e0;
+  color: #000;
+  transition: background 0.2s ease;
+}
+
+.buttons button:hover {
+  background: #d0d0d0;
+}
+
+/* Digit buttons */
+button[data-action="digit"] {
+  background: var(--color-digit-bg);
+  color: var(--color-digit-text);
+}
+
+/* Operator buttons */
+button[data-action="operator"] {
+  background: var(--color-operator);
+  color: #ffffff;
+}
+
+/* Functional buttons – clear & backspace */
+button[data-action="clear"],
+button[data-action="backspace"] {
+  background: var(--color-func);
+  color: #ffffff;
+}
+
+/* Equals button – spans full width */
+button.equals {
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: var(--font-size-button-large);
+  grid-column: span 4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  #calculator {
+    margin: 1rem;
+    max-width: 100%;
+  }
+
+  .display {
+    height: 60px;
+    font-size: 1.5rem;
+  }
+
+  .buttons {
+    grid-auto-rows: minmax(50px, auto);
+    gap: 0.3rem;
+  }
+
+  .buttons button {
+    font-size: 1.2rem;
+  }
+
+  button.equals {
+    font-size: 1.5rem;
+  }
+}
